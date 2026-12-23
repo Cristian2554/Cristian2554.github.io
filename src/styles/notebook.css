@@ -31,11 +31,9 @@ h2 { font-size: 40px; }
 h3 { font-size: 30px; }
 p { margin: 0; }
 
-/* Ruled lines are drawn by each paragraph, so they always line up with its text. */
 .ruled, .prose p:not(.meta) {
   font-size: 18px;
   line-height: 32px;
-  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(19px + .435em), var(--rule) calc(19px + .435em), var(--rule) calc(20px + .435em), transparent calc(20px + .435em), transparent 32px);
 }
 .lead { font-size: 21px; }
 
@@ -110,7 +108,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16
 .prose ul, .prose ol { margin: 0; padding-left: 26px; font-size: 18px; line-height: 32px; }
 .prose li.task-list-item { list-style: none; }
 .prose blockquote { margin: 0; padding: 4px 22px; background: var(--card); border-radius: 4px; box-shadow: 0 4px 14px var(--shadow); font-style: italic; }
-.prose blockquote p { background: none; padding: 10px 0; }
+.prose blockquote p { padding: 10px 0; }
 .prose :not(pre) > code { background: var(--card); padding: 1px 6px; border-radius: 3px; font-size: 0.9em; }
 .prose table { border-collapse: collapse; width: 100%; }
 .prose th, .prose td { border-bottom: 1px solid var(--rule); padding: 8px 12px; }
