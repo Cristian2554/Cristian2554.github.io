@@ -1,0 +1,22 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Notebook from '../../layouts/Notebook.astro';
+import { formatDate, getPosts } from '../../data/posts';
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: CollectionEntry<'blog'> };
+const { Content } = await render(post);
+const minutes = Math.max(1, Math.round((post.body ?? '').split(/\s+/).length / 200));
+---
+
+<Notebook tab="blog" title={post.data.title} description={post.data.summary}>
+  <article class="prose">
+    <p class="meta">{formatDate(post.data.date)} · {post.data.tag} · {minutes} min read</p>
+    <h1>{post.data.title}</h1>
+    <Content />
+    <p><a href="/blog/">← Back to all entries</a></p>
+  </article>
+</Notebook>

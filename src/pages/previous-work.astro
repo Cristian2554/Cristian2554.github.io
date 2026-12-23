@@ -1,0 +1,33 @@
+---
+import Notebook from '../layouts/Notebook.astro';
+import Cards from '../components/Cards.astro';
+import { experience, games, projects } from '../data/work';
+---
+
+<Notebook tab="work" title="Previous Work">
+  <section class="tight">
+    <h1>Previous Work</h1>
+    <p class="ruled">Where I've worked, the games I helped make, and things I've built on my own.</p>
+  </section>
+  <section class="stack">
+    <h2>Experience</h2>
+    {experience.map((job) => (
+      <div class="row">
+        <div class="when">{job.when}</div>
+        <div class="what">
+          <h3>{job.title}</h3>
+          <p class="ruled">{job.text}</p>
+          {job.links && <p class="links">{job.links.map((l) => <a href={l.url}>{l.label}</a>)}</p>}
+        </div>
+      </div>
+    ))}
+  </section>
+  <section class="stack">
+    <h2>Games I've worked on</h2>
+    <Cards cards={games} />
+  </section>
+  <section class="stack">
+    <h2>Personal projects</h2>
+    <Cards cards={projects} />
+  </section>
+</Notebook>

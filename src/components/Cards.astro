@@ -1,0 +1,18 @@
+---
+import type { Card } from '../data/work';
+
+interface Props { cards: Card[] }
+const { cards } = Astro.props;
+---
+
+<div class="grid">
+  {cards.map((card) => (
+    <article class="card">
+      {card.image && <img src={card.image} alt={`Screenshot of ${card.name}`} />}
+      <h3>{card.name}</h3>
+      <p class="meta">{card.meta}</p>
+      <p class="ruled">{card.text}</p>
+      {card.links && <p class="links">{card.links.map((l) => <a href={l.url}>{l.label}</a>)}</p>}
+    </article>
+  ))}
+</div>

@@ -1,0 +1,14 @@
+---
+import Notebook from '../../layouts/Notebook.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts } from '../../data/posts';
+
+const posts = await getPosts();
+---
+
+<Notebook tab="blog" title="Blog">
+  <h1>Blog</h1>
+  <section class="stack">
+    <PostList posts={posts} />
+  </section>
+</Notebook>

@@ -1,0 +1,56 @@
+---
+import '@fontsource/kalam/400.css';
+import '@fontsource/kalam/700.css';
+import '@fontsource/literata/400.css';
+import '@fontsource/literata/600.css';
+import '../styles/notebook.css';
+import { SITE_DESCRIPTION, SITE_TITLE, SOCIALS } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  tab: 'home' | 'about' | 'work' | 'blog';
+}
+const { title, description = SITE_DESCRIPTION, tab } = Astro.props;
+const tabs = [
+  { id: 'home', label: 'Home', href: '/' },
+  { id: 'about', label: 'About', href: '/about/' },
+  { id: 'work', label: 'Previous Work', href: '/previous-work/' },
+  { id: 'blog', label: 'Blog', href: '/blog/' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href="/rss.xml" />
+    <title>{title ? `${title} · ${SITE_TITLE}` : SITE_TITLE}</title>
+  </head>
+  <body>
+    <div class="sheet">
+      <header class="masthead">
+        <a class="title" href="/">{SITE_TITLE}</a>
+        <nav class="tabs">
+          {tabs.map((t, i) => (
+            <a href={t.href} style={`background: var(--tab${i + 1})`} aria-current={t.id === tab ? 'page' : undefined}>{t.label}</a>
+          ))}
+        </nav>
+      </header>
+      <main class="page">
+        <div class="inner">
+          <slot />
+          <footer>
+            <span>
+              Say hello: {SOCIALS.map((s, i) => (<Fragment>{i > 0 && ' · '}<a href={s.url}>{s.label}</a></Fragment>))}
+            </span>
+            <span>Writing and pictures © 2026 · <a href="/rss.xml">RSS</a></span>
+          </footer>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

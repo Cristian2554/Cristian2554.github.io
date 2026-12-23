@@ -1,0 +1,39 @@
+---
+import { existsSync } from 'node:fs';
+import Notebook from '../layouts/Notebook.astro';
+
+// Drop a square photo at public/me.jpg and it appears here.
+const hasPhoto = existsSync('public/me.jpg');
+
+const chapters = [
+  { when: 'Bogotá', title: 'Finding my way in', text: 'My first Unreal and Unity work was 3D and VR experiences for marketing. Then On3D Studios, where my game dev career really started.' },
+  { when: 'Estonia', title: 'Making and teaching', text: 'At Gamecan in Pärnu I worked on bigger games. I also found I love teaching, and helped found the Full Cycle Game Academy.' },
+  { when: 'Barcelona', title: 'Rainbow Six Siege - Tech Owner', text: 'I joined Ubisoft to lead gameplay programmers on Rainbow Six Siege and eventually became the Tech Owner for the Player Experience Domain, where I oversee the technical implementation of different multidiscipline teams.' },
+  { when: 'Next', title: 'Still going', text: 'My current focus is to explore how to make games in the AI age.' },
+];
+---
+
+<Notebook tab="about" title="About me">
+  <section class="intro">
+    <div class="stack">
+      <h1>About me</h1>
+      <p class="ruled">I've wanted to make games for as long as I can remember. It was my passion as a kid and my goal as an adult.</p>
+      <p class="ruled">So I took what I was good at, technology, and studied Systems Engineering at El Bosque University in Bogotá. It taught me how to build software and run a project. Games came next.</p>
+    </div>
+    {hasPhoto && (
+      <figure class="photo">
+        <img src="/me.jpg" alt="Cristian" />
+        <figcaption>that's me</figcaption>
+      </figure>
+    )}
+  </section>
+  <section class="stack">
+    <h2>How I got here</h2>
+    {chapters.map((c) => (
+      <div class="row">
+        <div class="when">{c.when}</div>
+        <div class="what"><h3>{c.title}</h3><p class="ruled">{c.text}</p></div>
+      </div>
+    ))}
+  </section>
+</Notebook>

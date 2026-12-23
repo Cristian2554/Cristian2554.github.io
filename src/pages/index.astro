@@ -1,16 +1,19 @@
 ---
+import Notebook from '../layouts/Notebook.astro';
+import PostList from '../components/PostList.astro';
+import { getPosts } from '../data/posts';
+
+const posts = (await getPosts()).slice(0, 3);
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <title>Cristian's notebook</title>
-  </head>
-  <body>
-    <h1>Cristian's notebook</h1>
-    <p>The pages are still blank. Come back soon.</p>
-  </body>
-</html>
+<Notebook tab="home">
+  <section class="tight">
+    <h1>Hey! I'm Cristian</h1>
+    <p class="ruled lead">I'm a Game Developer. I went from Colombia to Estonia and eventually to Barcelona following my dream of making games. This is the place where I put my experiences in text hoping that they at least make sense for anyone out there.</p>
+    <p class="ruled"><a href="/about/">More about me →</a></p>
+  </section>
+  <section class="stack">
+    <h2>Latest entries</h2>
+    <PostList posts={posts} />
+  </section>
+</Notebook>

@@ -1,0 +1,20 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../data/posts';
+
+interface Props { posts: CollectionEntry<'blog'>[] }
+const { posts } = Astro.props;
+---
+
+{posts.length === 0 && <p class="ruled">Nothing here yet. The first page is still being written.</p>}
+{posts.map(({ id, data }) => (
+  <article class="tight">
+    <div class="entry-head">
+      <span>{formatDate(data.date)}</span>
+      <span class={`tag ${data.tag}`}>{data.tag}</span>
+      {data.draft && <span>draft</span>}
+    </div>
+    <h3><a href={`/blog/${id}/`}>{data.title}</a></h3>
+    <p class="ruled">{data.summary}</p>
+  </article>
+))}
