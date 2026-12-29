@@ -28,8 +28,8 @@ If it does not appear, look at `gh run list --limit 1` and fix or report the fai
 
 ## 3. Announce it on LinkedIn and X
 
-1. Draft one announcement per network. Use the owner's own sentences from the post wherever possible, and add no claims, numbers or opinions that are not in it.
-   - **LinkedIn:** a few short paragraphs, then the link.
+1. Draft one announcement per network, following the tone below. Add no claims, numbers or opinions that are not in the post.
+   - **LinkedIn:** two or three short paragraphs, then the link.
    - **X:** at most 280 characters. A link counts as 23.
 2. Show both exact texts and ask for approval. Being asked to publish is not approval of the text.
 3. Once approved, post through Claude in Chrome with the owner's signed-in accounts. Check that the account is the right one and that the text and link are intact before submitting. If it is signed out or the browser is unavailable, hand over the text to paste. Never ask for a password.
@@ -37,3 +37,21 @@ If it does not appear, look at `gh run list --limit 1` and fix or report the fai
 5. Report the URL of each social post.
 
 Profile addresses are in `src/data/site.ts`. If a network is missing there, ask for the address.
+
+### Tone
+
+Short, plain and casual, never pretentious. Say what the post is and what it covers, as if telling a colleague. No big questions, no lofty statements about the industry, no hashtags or calls to engage. A bit of self-deprecation is fine if the post has it. Do not paste the post's more solemn sentences.
+
+Approved examples, for tone and length only:
+
+LinkedIn:
+
+> I've been using AI for game development for a couple of months, so I wrote down what I think about it so far.
+>
+> It covers moving from Unreal to a Godot project, how I work with agents, and where I think the industry is going (I have no idea, really).
+>
+> Feel free to reach out if you want to talk about it.
+
+X:
+
+> I've been using AI for game development for a couple of months, so I wrote down what I think about it so far. Including where the industry is going (I have no idea, really).
