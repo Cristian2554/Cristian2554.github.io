@@ -4,9 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 @AGENTS.md
 
-## Never write or review post text
+## Post text: corrections only, on request
 
-Blog posts in `src/content/blog` are written by the owner alone. Do not write, rewrite, proofread or suggest changes to their wording or structure. The site states this publicly (`src/pages/about.astro`, "About AI on this blog"). Site development, management, research and screenshots are fine. `sample-post.md` is a formatting template, not a post.
+Blog posts in `src/content/blog` are written by the owner. Do not write or rewrite them. When the owner asks, correct spelling and sentence structure, keeping their meaning and voice, and help publish and manage posts (frontmatter, file names, deploying). The site states this publicly (`src/pages/about.astro`, "About AI on this blog"). Site development, management, research and screenshots are fine. `sample-post.md` is a formatting template, not a post.
 
 ## Commands
 
