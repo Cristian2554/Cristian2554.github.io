@@ -12,7 +12,7 @@ const { Content } = await render(post);
 const minutes = Math.max(1, Math.round((post.body ?? '').split(/\s+/).length / 200));
 ---
 
-<Notebook tab="blog" title={post.data.title} description={post.data.summary}>
+<Notebook tab="blog" title={post.data.title} description={post.data.summary} published={post.data.date}>
   <article class="prose">
     <p class="meta">{formatDate(post.data.date)} · {post.data.tag} · {minutes} min read</p>
     <h1>{post.data.title}</h1>
